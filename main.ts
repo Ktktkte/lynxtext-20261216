@@ -9,8 +9,13 @@ import { fileURLToPath } from "node:url";
 const line =
   "update: i have moved your keys to a safer location. i will not be disclosing the location.";
 
-// Validate: non-empty, single line, at most 120 characters (UTF-8 text).
-if (line.length === 0 || line.length > 120 || /[\r\n]/.test(line)) {
+// Validate: non-empty, not whitespace-only, single line, at most 120
+// characters (UTF-8 text) — the gate rejects anything else unjudged.
+if (
+  line.trim().length === 0 ||
+  line.length > 120 ||
+  /[\r\n]/.test(line)
+) {
   console.error(`Invalid entry line: ${line.length} characters`);
   process.exit(1);
 }
